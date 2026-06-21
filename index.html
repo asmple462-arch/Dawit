@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ENQU CLEANING SERVICE</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#0ea5a8,#0f172a);
+color:white;
+}
+
+/* NAV */
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px 50px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+}
+
+nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+/* SERVICES */
+
+.services{
+padding:80px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+border-radius:15px;
+overflow:hidden;
+transition:0.4s;
+}
+
+.card:hover{
+transform:scale(1.08) rotate(1deg);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.card h3{
+text-align:center;
+padding:15px;
+}
+
+/* PRICES */
+
+.prices{
+padding:80px;
+text-align:center;
+}
+
+.price-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.price{
+background:rgba(255,255,255,0.15);
+padding:30px;
+border-radius:15px;
+transition:0.4s;
+}
+
+.price:hover{
+transform:translateY(-10px);
+}
+
+/* BOOKING */
+
+.booking{
+padding:80px;
+text-align:center;
+}
+
+form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,select{
+padding:12px;
+border:none;
+border-radius:8px;
+}
+
+button{
+padding:14px;
+background:#22c55e;
+border:none;
+border-radius:8px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+/* CONFIRMATION */
+
+#confirmation{
+margin-top:20px;
+font-size:18px;
+color:#4ade80;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+padding:18px;
+border-radius:50%;
+text-decoration:none;
+font-size:24px;
+}
+
+/* SCROLL ANIMATION */
+
+.hidden{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>ENQU CLEANING</h2>
+<div>
+<a href="#services">Services</a>
+<a href="#prices">Prices</a>
+<a href="#booking">Book</a>
+</div>
+</nav>
+
+<section class="hero">
+<h1>ENQU Cleaning Service</h1>
+</section>
+
+<section id="services" class="services hidden">
+
+<div class="card">
+<img src="home.jpg.jpeg">
+<h3>Home Cleaning</h3>
+</div>
+
+<div class="card">
+<img src="office.jpg">
+<h3>Office Cleaning</h3>
+</div>
+
+<div class="card">
+<img src="carpet.jpg.jpg">
+<h3>Carpet Cleaning</h3>
+</div>
+
+<div class="card">
+<img src="Sofa-Cleaning.jpg">
+<h3>Sofa Cleaning</h3>
+</div>
+
+<div class="card">
+<img src="constraction.jpg">
+<h3>constraction Cleaning</h3>
+</div>
+
+<div class="card">
+<img src="deep-clean.jpg.jpg">
+<h3>Deep Cleaning</h3>
+</div>
+
+</section>
+
+<section id="prices" class="prices hidden">
+
+<h1>Service Prices</h1>
+
+<div class="price-grid">
+
+<div class="price"><h2>800 ETB</h2><p>House Cleaning</p></div>
+<div class="price"><h2>1200 ETB</h2><p>Sofa Cleaning</p></div>
+<div class="price"><h2>1500 ETB</h2><p>Office Cleaning</p></div>
+<div class="price"><h2>600 ETB</h2><p>Carpet Cleaning</p></div>
+<div class="price"><h2>700 ETB</h2><p>Constraction Cleaning</p></div>
+<div class="price"><h2>2000 ETB</h2><p>Deep Cleaning</p></div>
+
+</div>
+
+</section>
+
+<section id="booking" class="booking hidden">
+
+<h1>Book Cleaning Service</h1>
+
+<form id="bookingForm">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<select id="service">
+<option>Home Cleaning</option>
+<option>Office Cleaning</option>
+<option>Carpet Cleaning</option>
+<option>Deep Cleaning</option>
+</select>
+
+<input type="date" id="date" required>
+
+<button type="submit">Book Now</button>
+
+</form>
+
+<div id="confirmation"></div>
+
+</section>
+
+<a class="whatsapp" 
+href="https://wa.me/251900000000?text=Hello%20I%20want%20to%20book%20cleaning">💬</a>
+<h2>251+944745000</h2>
+<script>
+
+/* BOOKING SYSTEM */
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value
+let phone=document.getElementById("phone").value
+let service=document.getElementById("service").value
+let date=document.getElementById("date").value
+
+let booking={
+name:name,
+phone:phone,
+service:service,
+date:date
+}
+
+let bookings=JSON.parse(localStorage.getItem("bookings")) || []
+bookings.push(booking)
+
+localStorage.setItem("bookings",JSON.stringify(bookings))
+
+document.getElementById("confirmation").innerHTML=
+"✅ Booking Confirmed! We will contact you soon."
+
+document.getElementById("bookingForm").reset()
+
+})
+
+/* SCROLL ANIMATION */
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show")
+}
+})
+})
+
+document.querySelectorAll(".hidden").forEach(el=>{
+observer.observe(el)
+})
+
+</script>
+
+</body>
+</html>
